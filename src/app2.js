@@ -152,7 +152,7 @@ function home(){
     <span class="tape" style="top:30px;left:6%;transform:rotate(-38deg)"></span>
     <span class="tape gr" style="bottom:60px;right:7%;transform:rotate(20deg)"></span>
     <h1 class="mega">Koncertní<br><span style="position:relative;display:inline-block">scénáře<span style="position:absolute;right:-90px;top:-50px">${SPARK()}</span></span></h1>
-    <p class="sub">Celá show, <span class="circ">${SCRIBBLE}píseň po písni</span>. Každý vidí, co má dělat.</p>
+    <p class="sub">Celá show, <span class="circ">${SCRIBBLE}song po songu</span>. Každý vidí, co má dělat.</p>
     <div class="acts">
       ${NOED()?'':'<button class="pill big" data-a="create">Vytvořit scénář</button>'}
       <button class="pill big pk" data-a="pick">Číst scénář</button>
