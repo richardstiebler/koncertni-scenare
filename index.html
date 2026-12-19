@@ -537,7 +537,7 @@ function read(sid){
       ${showPos&&(s.pos?.separ||s.pos?.host)?`<div class="pos">${posChips(s.pos?.separ)}</div>${posTxt}`:''}
       <div class="timer"><div class="prog"><i id="pbar"></i></div><div class="ptime"><span id="pel">Čeká na start</span><span id="prem"></span></div></div>
       ${tcs.length?`<div class="tcs" id="tcs">${tcs.map(t=>`<div class="tc" data-t="${t.t}" data-x="${esc(t.text)}"><span class="w">${fmt(t.t)}</span><span>${esc(t.text)}${all||t.dept==='all'?'':' · '+esc(dn(t.dept))}</span></div>`).join('')}</div>`:''}
-      ${(s.moves||[]).some(m=>m.pts?.length)?planSvg(sid,s,'plan-read',false):''}
+      ${planSvg(sid,s,'plan-read',false)}
       <div id="ready"></div>
       <div class="cues ${mine.length===1?'solo':''}">${cards}</div>
       ${s.note?`<div class="note">${esc(s.note)}</div>`:''}
@@ -705,6 +705,7 @@ function edit(sid){
     <div class="ef"><label for="e_alert">Výstraha pro všechny (velká červená)</label><input class="in" id="e_alert" data-k="alert" value="${esc(it.alert)}" placeholder="např. Black out na konci" ${ro}></div>
     <div class="ecues">${D.filter(d=>d.id!=='hoste').map(d=>`<div class="ecue"><label for="e_c_${esc(d.id)}">${esc(d.name)}</label><textarea id="e_c_${esc(d.id)}" data-k="cues.${esc(d.id)}" rows="2" placeholder="${esc(d.hint||'')}" ${ro}>${esc((it.cues||{})[d.id])}</textarea></div>`).join('')}
       ${D.some(d=>d.id==='hoste')?`<div class="ecue"><label for="e_c_hoste">${esc(D.find(d=>d.id==='hoste').name)} – příchody a odchody</label><textarea id="e_c_hoste" data-k="cues.hoste" rows="2" placeholder="kdy kdo přichází a odchází (pozice se píšou výš)" ${ro}>${esc(it.cues?.hoste)}</textarea></div>`:''}</div>
+    ${planEditorHtml(sid,it)}
     <div class="ef"><label for="e_note">Poznámka pro všechny</label><textarea class="in" id="e_note" data-k="note" rows="2" ${ro}>${esc(it.note)}</textarea></div>
     <div class="ef"><label for="e_check">Ke kontrole (vidí jen režie)</label><input class="in" id="e_check" data-k="check" value="${esc(it.check)}" ${ro}></div>
     <div class="ef"><label>Časované cue – při koncertu se odpočítávají</label>
@@ -716,7 +717,6 @@ function edit(sid){
     <div class="ef"><label>Fotky (vizuál na LED, rekvizita, pozice…)</label>
       <div class="ephotos">${(it.photos||[]).map((ph,k)=>`<div><img src="${esc(phUrl(ph))}" data-sbimg="${esc(phPath(ph))}" alt="${esc(ph.name||'fotka')}">${NOED()?'':`<button class="x" data-delphoto="${k}" aria-label="Odebrat fotku">×</button>`}</div>`).join('')}</div>
       ${NOED()?'':st.assets?'<div><label class="link" style="display:inline-block">+ přidat fotku<input type="file" id="photoin" accept="image/*" multiple hidden></label></div>':'<p style="font-size:14px;color:var(--rose)">Fotky můžou přidávat jen editoři (Editor v Sdílet).</p>'}</div>
-    ${planEditorHtml(sid,it)}
     ${coms.length?`<div class="coms"><h3>Poznámky od týmu (${coms.length})</h3>${coms.map(c=>`<div class="com"><div><b>${esc(c.from||'?')}</b>${esc(c.text)}</div></div>`).join('')}</div>`:''}`;
   }
   $('#app').innerHTML=`<section class="song">
