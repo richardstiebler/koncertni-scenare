@@ -1,0 +1,15 @@
+name: Supabase keep-alive
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sf -X POST "https://kdwshhpjedwxwysnlbkk.supabase.co/functions/v1/account" \
+            -H "content-type: application/json" \
+            -H "apikey: sb_publishable_5_Gm7G_YdO3P0R8X1kj1Ww_-qwzdFL2" \
+            -H "authorization: Bearer sb_publishable_5_Gm7G_YdO3P0R8X1kj1Ww_-qwzdFL2" \
+            -d '{"action":"status"}'

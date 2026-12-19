@@ -1,0 +1,50 @@
+.chgall{display:block;margin:4px auto 0;background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:10px 20px;font-family:var(--c);font-size:22px;letter-spacing:.03em;cursor:pointer;box-shadow:0 4px 0 var(--mag2)}
+.chg{position:relative;background:var(--gold);color:var(--ink);padding:18px 22px 16px;max-width:760px;margin:6px auto;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;transform:rotate(-.6deg)}
+.chg b{font-family:var(--h);font-weight:900;text-transform:uppercase;font-size:16px}
+.chg span:not(.tape){font-family:var(--b);font-weight:600;font-size:18px}
+.chg .tape{position:absolute;top:-12px;left:46%}
+.cue.changed{outline:5px solid var(--gold);outline-offset:3px;position:relative}
+.cue.changed::after{content:"ZMĚNA";position:absolute;top:-14px;right:10px;background:var(--gold);color:var(--ink);font-family:var(--h);font-weight:900;font-size:11px;padding:3px 8px}
+.cdot{color:var(--gold);font-size:14px;vertical-align:middle}
+.day{display:grid;gap:6px;text-align:left}
+.dr{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center;background:#fff;color:var(--ink);padding:12px 16px}
+.dr b{font-family:var(--h);font-weight:900;font-size:18px;color:var(--mag)}
+.dr span{font-family:var(--b);font-weight:600;font-size:18px}
+.dr.past{opacity:.45}
+.dr.cur{background:var(--lime);outline:4px solid var(--ink)}
+.crew{display:grid;gap:6px;text-align:left}
+.cr{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;background:#fff;color:var(--ink);padding:10px 16px}
+.cr .k{font-family:var(--c);font-size:18px;color:var(--mag);letter-spacing:.03em}
+.cr b{font-family:var(--b);font-size:18px}
+.cr a{font-family:var(--b);font-weight:700;color:var(--mag);font-size:17px;white-space:nowrap}
+.plan{width:100%;box-sizing:border-box;max-width:680px;margin:8px auto 4px;background:var(--ink);border-radius:6px;padding:10px 10px 6px;box-shadow:6px 6px 0 var(--mag2);transform:rotate(.4deg)}
+.plan svg{display:block;width:100%;height:auto;touch-action:none}
+.plan .sk{fill:none;stroke:#FEA7EF;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.plan .sk .crowd{stroke-width:3;opacity:.5}
+.plan .sk text{fill:#FEA7EF;stroke:none;font-family:var(--c);font-size:34px;letter-spacing:.06em;text-anchor:middle;opacity:.75}
+.plan .paths polyline{fill:none;stroke-width:5;stroke-dasharray:2 14;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.plan .fig circle{stroke:var(--ink);stroke-width:4}
+.plan .fig text{font-family:var(--h);font-weight:900;font-size:26px;text-anchor:middle;fill:var(--ink)}
+.plan.edit{cursor:crosshair;transform:none}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:6px 0 2px;font-family:var(--c);font-size:18px;color:#fff;letter-spacing:.03em}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.castsel{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.castsel button{border:3px solid var(--cc);background:transparent;color:#fff;border-radius:999px;padding:6px 14px;font-family:var(--c);font-size:20px;cursor:pointer}
+.castsel button.on{background:var(--cc);color:var(--ink)}
+.hint{font-family:var(--b);font-size:14px;color:var(--rose);margin:8px auto;max-width:560px}
+.mvn{font-family:var(--c);font-size:20px;align-self:center;text-align:left;color:#fff}
+.invs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.people{display:grid;gap:6px;text-align:left;margin-bottom:14px}
+.pr{display:grid;grid-template-columns:1fr 140px auto auto;gap:8px;align-items:center;background:#fff;color:var(--ink);padding:8px 12px}
+.pr b{display:block;font-family:var(--b)}.pr small{font-size:13px;color:#555}
+.pr .in{height:40px;font-size:15px;padding:0 8px}
+.auth{max-width:460px;margin:0 auto;position:relative}
+.authf{display:grid;gap:10px;margin-top:18px}
+.authf .in{text-align:left}
+.authf .pill{justify-self:center;margin-top:6px}
+.err{color:var(--gold);font-family:var(--b);font-weight:700;min-height:1.2em;margin:4px 0 0}
+body.night .dr,body.night .cr,body.night .pr{background:#2a0606;color:#ffb3aa}
+body.night .dr.cur{background:#e0342b;color:#120202}
+body.night .plan{background:#000}
+@media (max-width:640px){.cr{grid-template-columns:1fr auto}.cr .k{grid-column:1/-1}.pr{grid-template-columns:1fr auto}.pr select{grid-column:1/-1}}
+#pform{grid-template-columns:1fr 1fr 150px auto}@media (max-width:640px){#pform{grid-template-columns:1fr}#pform .pill{justify-self:center}}
