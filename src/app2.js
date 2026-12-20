@@ -197,6 +197,7 @@ function read(sid){
   const p=plan(sid),D=depts(sid),sh=st.shows[sid];
   if(!p.songs.length){$('#app').innerHTML=`<section class="stage"><div><h1 class="mega">${esc(sh.name)}</h1><p class="sub">Scénář je zatím prázdný.</p>${NOED()?'':`<button class="pill" data-go="u-${sid}">Upravit</button>`}</div></section>`;return}
   autoRoles(sid);
+  control=!!ls.get('sc_ctl',{})[sid];
   const i=setIdx(sid,idx(sid,p),p);
   const s=p.songs[i],nx=p.songs[i+1];
   const CH=changes(sid),ch=CH[s.id],nCh=Object.keys(CH).length;
@@ -224,6 +225,7 @@ function read(sid){
         <button class="rc" data-a="night">${document.body.classList.contains('night')?'Denní režim':'Noční režim'}</button>
         ${NOED()?'':`<button class="rc" data-go="u-${sid}">Upravit</button>`}
       </div>
+      ${isDb()&&isAll()&&!NOED()?(lv.songStart&&!lv.done?`<div class="runbar"><span class="live">● Show běží</span><span>${control?'Řídíš ji ty – šipka vpravo spustí další song všem':'Řídí ji jiné zařízení'}</span>${control?'<button class="pill sm wh" data-a="stopshow">Zastavit čas</button>':'<button class="pill sm wh" data-a="takeover">Převzít řízení</button>'}</div>`:`<button class="pill big startshow" data-a="startshow">▶ Start pro všechny</button>`):''}
       <div class="clockline"><span>${esc(sh.name)}</span><span>Čas <b id="clock"></b></span><span class="slip" id="slip"></span></div>
       ${nCh&&!(nCh===1&&ch)?`<button class="chgall" data-a="list">Od minula se změnilo: ${nCh} ${plural(nCh,'píseň','písně','písní')} – ukázat</button>`:''}
       <div class="nextact" id="nextact" hidden></div>
@@ -309,6 +311,7 @@ async function goSong(sid,i,start){
     api.saveLive(sid,lv)}
   read(sid);scrollTo(0,0);
 }
+function setCtl(sid,v){const c=ls.get('sc_ctl',{});if(v)c[sid]=1;else delete c[sid];ls.set('sc_ctl',c)}
 function stopFollowing(){if(!control&&isDb()&&follow){follow=false;ls.set('sc_follow',false)}}
 
 /* ---------- messages ---------- */
@@ -763,7 +766,9 @@ document.addEventListener('click',async e=>{
     case'msg':openMsg(sid);break;
     case'msgok':{const m=st.msg[sid];if(m){seenMsg=m.t;ls.set('sc_seenmsg',seenMsg)}$('#msgov')?.remove();break}
     case'night':document.body.classList.toggle('night');ls.set('sc_night',document.body.classList.contains('night'));read(sid);break;
-    case'follow':{if(control){control=false;follow=true}else if(follow)follow=false;else{control=true;toast('Tohle zařízení řídí show – ostatní ho sledují.')}ls.set('sc_follow',follow);
+    case'startshow':case'takeover':{control=true;setCtl(sid,true);if(a==='startshow')goSong(sid,idx(sid),true);else read(sid);toast(a==='startshow'?'Čas běží všem, kdo mají scénář otevřený.':'Řídíš show.');break}
+    case'stopshow':{if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Opravdu zastavit?';break}await api.saveLive(sid,{});for(const k in localRun)delete localRun[k];setCtl(sid,false);control=false;toast('Čas zastaven.');read(sid);break}
+    case'follow':{if(control){control=false;follow=true}else if(follow)follow=false;else{control=true;toast('Tohle zařízení řídí show – ostatní ho sledují.')}ls.set('sc_follow',follow);setCtl(sid,control);
       if(follow&&!control){const lv=st.live[sid]||{};if(lv.cur){posId[sid]=lv.cur}}read(sid);break}
     case'prev':stopFollowing();goSong(sid,idx(sid)-1,false);break;
     case'next':stopFollowing();goSong(sid,idx(sid)+1,true);break;

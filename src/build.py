@@ -13,7 +13,7 @@ open(D+'index.html','w').write(head+'<script>'+app+'</script>'+tail)
 W='/home/user/koncert-web/'; os.makedirs(W,exist_ok=True)
 cfg={'url':'https://kdwshhpjedwxwysnlbkk.supabase.co','key':'sb_publishable_5_Gm7G_YdO3P0R8X1kj1Ww_-qwzdFL2'}
 wh=head.replace('<meta name="claude:search"','<meta name="theme-color" content="#941A80"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Scénáře"><meta name="robots" content="noindex"><meta name="x-old"',1)
-web=wh+'<script src="supabase.js"></script><script>window.__SB_CFG__='+json.dumps(cfg)+';</script><script>'+app+'</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>'+tail
+web=wh+'<script src="supabase.js"></script><script>window.__SB_CFG__='+json.dumps(cfg)+';</script><script>'+app+'</script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});</script>'+tail
 open(W+'index.html','w').write(web)
 shutil.copy('/tmp/dl/sb/package/dist/umd/supabase.js',W+'supabase.js')
 open(W+'manifest.webmanifest','w').write(json.dumps({"name":"Koncertní scénáře – Studio LARS","short_name":"Scénáře","start_url":"./#home","scope":"./","display":"standalone","background_color":"#941A80","theme_color":"#941A80","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},ensure_ascii=False))
